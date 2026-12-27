@@ -53,7 +53,8 @@ func TestIntegrationWorktrees(t *testing.T) {
 
 	git("worktree", "add", "-q", filepath.Join(dir, "..", "wt-feature"), "-b", "feature")
 	git("worktree", "add", "-q", "--detach", filepath.Join(dir, "..", "wt-detached"), "HEAD")
-	git("worktree", "lock", filepath.Join(dir, "..", "wt-feature"), "--reason", "held for testing")
+	const reason = `"held for testing"`
+	git("worktree", "lock", filepath.Join(dir, "..", "wt-feature"), "--reason", reason)
 
 	// Both delimiter forms must produce the same result.
 	for _, args := range [][]string{
@@ -86,7 +87,7 @@ func TestIntegrationWorktrees(t *testing.T) {
 			if detached == nil || detached.Branch != "" || detached.BranchName != "" {
 				t.Errorf("detached worktree = %+v", detached)
 			}
-			if locked == nil || !locked.Locked || locked.LockReason != "held for testing" {
+			if locked == nil || !locked.Locked || locked.LockReason != reason {
 				t.Errorf("locked worktree = %+v", locked)
 			}
 			for _, worktree := range got {
