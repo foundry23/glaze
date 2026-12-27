@@ -103,7 +103,7 @@ func parseWorktrees(data []byte) ([]Worktree, error) {
 }
 
 func (s *scanner) reason(value string) (string, error) {
-	if strings.HasPrefix(value, `"`) {
+	if !s.nul && strings.HasPrefix(value, `"`) {
 		return unquote(value)
 	}
 	return value, nil
